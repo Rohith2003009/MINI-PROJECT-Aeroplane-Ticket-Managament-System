@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Payment</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(-45deg,hsl(49, 82%, 51%),#6dd5fa,hsl(326, 64%, 44%));
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar{
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    padding:15px 0;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    text-decoration:underline;
+}
+
+/* ---------- CENTER PAYMENT BOX ---------- */
+
+.main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:90vh;
+}
+
+/* Back button */
+
+.back-container{
+    position:absolute;
+    top:80px;
+    left:20px;
+}
+
+.back-container a{
+    background:white;
+    color:#1a73e8;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Payment Box */
+
+.pay-box{
+    background:white;
+    width:420px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    color:#1a73e8;
+}
+
+select,input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border-color:#1a73e8;
+}
+
+button{
+    padding:12px 25px;
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    width:90%;
+}
+
+button:hover{
+    background:#155ab6;
+}
+
+.hidden{
+    display:none;
+}
+
+.status{
+    margin-top:15px;
+    font-weight:bold;
+    color:#1a73e8;
+}
+
+.loader{
+    border:4px solid #f3f3f3;
+    border-top:4px solid #1a73e8;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+    animation:spin 1s linear infinite;
+    margin:15px auto;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+</style>
+
+<script>
+
+function showFields(){
+
+let method=document.getElementById("method").value;
+
+document.getElementById("upi").classList.add("hidden");
+document.getElementById("card").classList.add("hidden");
+
+if(method==="UPI")
+document.getElementById("upi").classList.remove("hidden");
+
+if(method==="Debit Card" || method==="Credit Card")
+document.getElementById("card").classList.remove("hidden");
+
+}
+
+function processPayment(event){
+
+event.preventDefault();
+
+let method=document.getElementById("method").value;
+let upi=document.getElementById("upi_id").value;
+let card=document.getElementById("card_no").value;
+let exp=document.getElementById("exp").value;
+let cvv=document.getElementById("cvv").value;
+
+let status=document.getElementById("status");
+let loader=document.getElementById("loader");
+
+if(!method){
+alert("Please select payment method");
+return;
+}
+
+let upiPattern=/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/;
+let cardPattern=/^[0-9]{16}$/;
+let expPattern=/^(0[1-9]|1[0-2])\/\d{2}$/;
+let cvvPattern=/^[0-9]{3}$/;
+
+if(method==="UPI"){
+if(!upiPattern.test(upi)){
+alert("Invalid UPI ID ❌ Example: rohit@ybl");
+return;
+}
+}
+
+if(method==="Debit Card" || method==="Credit Card"){
+
+if(!cardPattern.test(card)){
+alert("Card number must be 16 digits ❌");
+return;
+}
+
+if(!expPattern.test(exp)){
+alert("Expiry must be MM/YY ❌");
+return;
+}
+
+if(!cvvPattern.test(cvv)){
+alert("CVV must be 3 digits ❌");
+return;
+}
+}
+
+loader.classList.remove("hidden");
+status.innerText="Processing Secure Payment...";
+
+setTimeout(()=>{
+
+status.innerText="Payment Successful ✅";
+loader.classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("payForm").submit();
+},1000);
+
+},2500);
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div class="nav-container">
+
+<div class="logo">SkyJet Airlines</div>
+
+<div class="nav-links">
+<a href="/user">Home</a>
+<a href="/my_bookings">My Bookings</a>
+<a href="/logout">Logout</a>
+</div>
+
+</div>
+</div>
+
+<div class="main">
+
+
+
+<div class="pay-box">
+
+<h2>Secure Payment</h2>
+
+<form id="payForm" method="post" action="/confirm_payment">
+
+<select id="method" name="payment_method" onchange="showFields()" required>
+
+<option value="">Select Payment Method</option>
+<option value="UPI">UPI</option>
+<option value="Debit Card">Debit Card</option>
+<option value="Credit Card">Credit Card</option>
+
+</select>
+
+<div id="upi" class="hidden">
+<input type="text" id="upi_id" placeholder="example@upi">
+</div>
+
+<div id="card" class="hidden">
+<input type="text" id="card_no" placeholder="Card Number (16 digits)" maxlength="16">
+<input type="text" id="exp" placeholder="MM/YY" maxlength="5">
+<input type="password" id="cvv" placeholder="CVV" maxlength="3">
+</div>
+
+<button onclick="processPayment(event)">Pay Now</button>
+
+<div id="loader" class="loader hidden"></div>
+<div id="status" class="status"></div>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin - Manage Users</title>
+
+<style>
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: hwb(198 45% 0%);
+    color: black;
+}
+
+/* ===== HEADER ===== */
+h2 {
+    text-align: center;
+    color: white;
+    margin-top: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+    width: 92%;
+    margin: 30px auto;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: fadeIn 0.6s ease;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+}
+
+th {
+    background: #1e3c72;
+    color: white;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f5f9ff;
+    transition: 0.3s;
+}
+
+/* ===== ROLE BADGES ===== */
+.role-admin {
+    background: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.role-user {
+    background: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* ===== DELETE BUTTON ===== */
+button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b02a37;
+    transform: scale(1.05);
+}
+
+/* ===== PROTECTED TEXT ===== */
+.protected {
+    color: gray;
+    font-style: italic;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    th, td {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/flights">Manage Flights</a>
+    <a href="/admin/users">Manage Users</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<h2>👥 Manage Users</h2>
+
+<div class="table-container">
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Action</th>
+</tr>
+
+{% for u in users %}
+<tr>
+    <td>{{ u.name }}</td>
+    <td>{{ u.email }}</td>
+
+    <td>
+        {% if u.role == 'admin' %}
+            <span class="role-admin">Admin</span>
+        {% else %}
+            <span class="role-user">User</span>
+        {% endif %}
+    </td>
+
+    <td>
+        {% if u.role != 'admin' %}
+        <form method="post" action="/admin/delete_user/{{ u._id }}">
+            <button onclick="return confirm('Are you sure to delete this user?')">
+                Delete
+            </button>
+        </form>
+        {% else %}
+        <span class="protected">Protected</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

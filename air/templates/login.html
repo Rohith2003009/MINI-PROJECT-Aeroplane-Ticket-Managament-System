@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05") no-repeat center center/cover;
+    height: 100vh;
+}
+/* ===== NAVBAR ===== */
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+/* LOGIN BOX */
+.login-container {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    color: hsl(239, 93%, 52%);
+    margin-top: 20px;
+}
+
+/* INPUT */
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.3);
+}
+
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -8px;
+    font-size: 11px;
+    background: #1a73e8;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+/* NOTE */
+.note {
+    text-align: center;
+    font-size: 13px;
+    color: black;
+}
+
+/* FLASH MESSAGE */
+.flash {
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.flash.danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.flash.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/register">Register</a>
+</nav>
+
+<h2>Airline Login Portal</h2>
+
+<div class="login-container">
+
+<form method="post">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+{% endwith %}
+
+<div class="input-group">
+<input type="email" name="email" required>
+<label>Email Address</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<button type="submit">Login</button>
+
+<p class="note">
+Don't have an account? <a href="/register">Register here</a>
+</p>
+
+</form>
+
+</div>
+
+</body>
+</html>

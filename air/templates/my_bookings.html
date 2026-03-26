@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(-45deg,#1a73e8,#6dd5fa,#ffffff,#2980b9);
+background-size:400% 400%;
+animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+/* TITLE */
+h2{
+text-align:center;
+color:#080707;
+margin:20px;
+animation:fadeIn 2s;
+}
+
+/* BOOKING CARD */
+.booking-card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+width:90%;
+max-width:700px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+transition:.4s;
+animation:slideUp 1s;
+}
+
+.booking-card:hover{
+transform:translateY(-5px) scale(1.02);
+}
+
+/* GRID INFO */
+.booking-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px;
+}
+
+.booking-grid p{
+margin:5px 0;
+font-size:14px;
+color:#000;
+}
+
+.label{
+font-weight:bold;
+color:#222;
+}
+
+/* STATUS BADGE */
+.status{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+background:#28a745;
+color:white;
+}
+
+/* DOWNLOAD BUTTON */
+.booking-card a{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+background:#1a73e8;
+color:white;
+padding:10px 18px;
+border-radius:6px;
+font-weight:bold;
+transition:.3s;
+}
+
+.booking-card a:hover{
+background:#0d47a1;
+transform:scale(1.05);
+}
+
+/* HEADER ROW */
+.card-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.ticket-id{
+font-size:12px;
+color:#333;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes slideUp{
+from{
+transform:translateY(50px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.booking-grid{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="/user">Home</a>
+<a href="/my_bookings">My Bookings</a>
+<a href="/logout">Logout</a>
+</nav>
+
+<h2>✈️ My Bookings</h2>
+
+{% for b in bookings %}
+<div class="booking-card">
+
+    <div class="card-header">
+        <h3>{{ b.flight }}</h3>
+        <span class="status">Confirmed</span>
+    </div>
+
+    <p class="ticket-id">Ticket ID: {{ b._id }}</p>
+
+    <div class="booking-grid">
+        <p><span class="label">Route:</span> {{ b.source }} → {{ b.destination }}</p>
+        <p><span class="label">Class:</span> {{ b.class }}</p>
+        <p><span class="label">Price:</span> ₹{{ b.price }}</p>
+        <p><span class="label">Seat:</span> {{ b.seat }}</p>
+<p><span class="label">Date:</span> {{ b.travel_date }}</p>
+<p><span class="label">Departure Time:</span> {{ b.travel_time }}</p>
+    </div>
+
+    <a href="/ticket/{{ b._id }}">Download Ticket 🎫</a>
+
+</div>
+{% endfor %}
+
+</body>
+</html>

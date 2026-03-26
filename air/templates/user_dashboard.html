@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flight Booking</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(-45deg,#ffb347,#6dd5fa,#ff758c);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    margin:20px;
+}
+
+/* CARD */
+.flight-card{
+    width:90%;
+    margin:15px auto;
+    padding:20px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* GRID */
+.row{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+    align-items:center;
+}
+
+.label{
+    font-weight:bold;
+}
+
+/* INPUT */
+select,input{
+    padding:8px;
+    border-radius:6px;
+    border:none;
+}
+
+/* BUTTON */
+button{
+    padding:10px;
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+/* SEATS */
+.low{color:red;font-weight:bold;}
+.high{color:green;font-weight:bold;}
+
+/* MOBILE */
+@media(max-width:800px){
+.row{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+
+<script>
+
+// set minimum date
+function setMinDate(){
+    let today = new Date().toISOString().split('T')[0];
+    document.querySelectorAll(".dateInput").forEach(input=>{
+        input.min = today;
+    });
+}
+
+// validation
+function validateForm(form){
+    let date = form.querySelector(".dateInput").value;
+    let time = form.querySelector(".timeInput").value;
+
+    if(date === "" || time === ""){
+        alert("Select date & time ❌");
+        return false;
+    }
+    return true;
+}
+
+window.onload = setMinDate;
+
+</script>
+
+</head>
+
+<body>
+
+<nav>
+<a href="/user">Home</a>
+<a href="/my_bookings">My Bookings</a>
+<a href="/logout">Logout</a>
+</nav>
+
+<h2>✈️ Available Flights</h2>
+
+{% for f in flights %}
+<div class="flight-card">
+
+<form method="POST" action="/payment" onsubmit="return validateForm(this)">
+
+<div class="row">
+
+<div><b>{{ f.name }}</b></div>
+<div>{{ f.source }} → {{ f.destination }}</div>
+<div>₹{{ f.price }}</div>
+
+<div class="{% if f.seats < 10 %}low{% else %}high{% endif %}">
+{{ f.seats }} seats
+</div>
+
+<select name="class">
+<option value="Economy">Economy</option>
+<option value="Business">Business</option>
+</select>
+
+<input type="date" name="travel_date" class="dateInput" required>
+
+<select name="travel_time" class="timeInput" required>
+<option value="">Departure Time</option>
+<option>06:00 AM</option>
+<option>09:00 AM</option>
+<option>12:00 PM</option>
+<option>03:00 PM</option>
+<option>06:00 PM</option>
+<option>09:00 PM</option>
+</select>
+
+<input type="hidden" name="flight_id" value="{{ f._id }}">
+<input type="hidden" name="price" value="{{ f.price }}">
+
+<button type="submit">Book Now</button>
+
+</div>
+
+</form>
+
+</div>
+{% endfor %}
+
+</body>
+</html>

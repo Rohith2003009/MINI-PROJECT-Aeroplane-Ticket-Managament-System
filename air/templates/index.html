@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkyJet Airline Booking</title>
+
+    <style>
+/* ===== NAVBAR ===== */
+.navbar {
+   background: rgba(0,0,0,0.7);
+    padding: 15px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 4px 20px #021b4380;
+}
+
+/* LOGO */
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* LINKS CONTAINER */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+}
+
+/* LINKS */
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT (same as your CSS) */
+.nav-links li a:hover {
+    background: #00c6ff;
+    color: black;
+}
+
+/* OPTIONAL: LOGIN BUTTON SAME STYLE */
+.btn {
+    background: transparent;
+}
+
+/* MOBILE MENU (optional keep) */
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(3, 17, 44, 0.9);
+        flex-direction: column;
+        width: 200px;
+        padding: 20px;
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+        /* ================= HERO ================= */
+        .hero {
+            height: 90vh;
+            background: url("https://images.unsplash.com/photo-1529070538774-1843cb3265df") center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+            animation: fadeUp 1.5s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(40px); }
+            to { opacity:1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 50px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        /* ================= PLANE ================= */
+        .plane {
+            position: absolute;
+            bottom: 50px;
+            left: -150px;
+            font-size: 60px;
+            animation: fly 12s linear infinite;
+        }
+
+        @keyframes fly {
+            from { left: -150px; }
+            to { left: 110%; }
+        }
+
+        /* ================= FLIGHTS ================= */
+        h2 {
+            text-align: center;
+            margin-top: 60px;
+            color: #0d47a1;
+        }
+
+        .flights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,.2);
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .card div {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ================= DESTINATIONS ================= */
+        .destinations {
+            background: white;
+            padding: 60px 30px;
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 20px;
+        }
+
+        .dest {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .dest img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .dest:hover img {
+            transform: scale(1.1);
+        }
+
+        .dest span {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,.6);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* ================= FEATURES ================= */
+        .features {
+            background: linear-gradient(#e3f2fd,#fff);
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .feature span {
+            font-size: 40px;
+        }
+
+        /* ================= TESTIMONIAL ================= */
+        .testimonials {
+            background: #0d47a1;
+            color: white;
+            padding: 50px 20px;
+            overflow: hidden;
+        }
+
+        .track {
+            display: flex;
+            gap: 40px;
+            animation: scroll 20s linear infinite;
+        }
+
+        .review {
+            min-width: 300px;
+            background: rgba(255,255,255,.15);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">✈ SkyJet</div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#flights">Flights</a></li>
+        <li><a href="/#dest">Destinations</a></li>
+        <li><a href="/login" class="btn">Login</a></li>
+    </ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="plane">✈️</div>
+    <div class="hero-content">
+        <h1>Explore The World</h1>
+        <p>Book flights instantly • Fly smart • Travel safe</p>
+    </div>
+</div>
+
+<!-- FLIGHTS -->
+<h2 id="flights">Available Flights</h2>
+<div class="flights">
+{% for f in flights %}
+    <div class="card" onclick="location.href='/login'">
+       <img src="{{ f.image }}" alt="Flight Image">
+        <div>
+            {{ f.name }} <br>
+            {{ f.source }} → {{ f.destination }} <br>
+            ₹{{ f.price }}
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+<!-- DESTINATIONS -->
+<div class="destinations" id="dest">
+    <h2>Popular Destinations</h2>
+    <div class="dest-grid">
+        <div class="dest"><img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60e"><span>Paris</span></div>
+        <div class="dest"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"><span>Dubai</span></div>
+        <div class="dest"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1"><span>London</span></div>
+        <div class="dest"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"><span>New York</span></div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+    <h2>Why Choose SkyJet?</h2>
+    <div class="features-grid">
+        <div class="feature"><span>⚡</span><p>Instant Booking</p></div>
+        <div class="feature"><span>💺</span><p>Seat Selection</p></div>
+        <div class="feature"><span>🔒</span><p>Secure Payments</p></div>
+        <div class="feature"><span>📄</span><p>Instant Ticket PDF</p></div>
+    </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+    <h2>What Travelers Say</h2>
+    <div class="track">
+        <div class="review">⭐ “Smooth booking experience!”</div>
+        <div class="review">⭐ “UI looks like real airline site”</div>
+        <div class="review">⭐ “Perfect for fast travel”</div>
+    </div>
+</div>
+
+<footer>
+    © 2026 SkyJet Airline Booking System
+</footer>
+
+<script>
+    function toggleMenu() {
+    document.querySelector(".nav-links").classList.toggle("show");
+}
+</script>
+</body>
+</html>

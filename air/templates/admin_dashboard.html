@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #141E30, #243B55);
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+h3 {
+    text-align: center;
+    color: #00c6ff;
+    margin-top: 40px;
+}
+
+/* ===== STAT CARDS ===== */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    transition: 0.4s;
+    animation: fadeIn 0.6s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,198,255,0.6);
+}
+
+.card p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 28px;
+    color: #243B55;
+    margin: 0;
+}
+
+/* ===== CHART CONTAINERS ===== */
+.chart-box {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: fadeIn 0.8s ease;
+}
+
+canvas {
+    display: block;
+    margin: auto;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .stats {
+        gap: 20px;
+    }
+
+    .card {
+        width: 80%;
+    }
+
+    .chart-box {
+        width: 95%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/flights">Manage Flights</a>
+    <a href="/admin/users">Manage Users</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<h2>📊 Airline Admin Dashboard</h2>
+
+<div class="stats">
+    <div class="card">
+        <p>Total Users</p>
+        <h3>{{ total_users }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Total Flights</p>
+        <h3>{{ total_flights }}</h3>
+    </div>
+
+    <div class="card">
+        <p>Total Bookings</p>
+        <h3>{{ total_bookings }}</h3>
+    </div>
+</div>
+
+<h3>Bookings by Class</h3>
+
+<div class="chart-box">
+    <canvas id="classChart" height="120"></canvas>
+</div>
+
+<h3>Bookings per Flight</h3>
+
+<div class="chart-box">
+    <canvas id="flightChart" height="150"></canvas>
+</div>
+
+<script>
+    const chartData = JSON.parse('{{ data | tojson | safe }}');
+
+    // Economy vs Business
+    new Chart(document.getElementById('classChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Economy', 'Business'],
+            datasets: [{
+                label: 'Bookings',
+                data: [chartData.economy, chartData.business],
+                backgroundColor: ['#28a745', '#007bff']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // Bookings per Flight
+    new Chart(document.getElementById('flightChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(chartData.flights),
+            datasets: [{
+                label: 'Bookings',
+                data: Object.values(chartData.flights),
+                backgroundColor: '#ffc107'
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<style>
+
+body {
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg,#1a73e8,#6dd5fa,#ffffff,#2980b9);
+    background-size:400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+/* Background Animation */
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+nav {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+/* Title Animation */
+h2{
+    text-align:center;
+    color:white;
+    margin-top:30px;
+    animation:fadeIn 2s;
+}
+
+/* Form Container */
+.register-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:20px;
+}
+
+/* Glassmorphism Card */
+form{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    width:320px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    animation:slideUp 1.5s;
+}
+
+/* Input Animation */
+input{
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    transform:scale(1.05);
+    box-shadow:0 0 10px #1a73e8;
+}
+
+/* Button Animation */
+button{
+    padding:10px;
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0d47a1;
+    transform:scale(1.1);
+}
+
+/* Link */
+.note{
+    text-align:center;
+    color:hsl(0, 88%, 49%);
+}
+
+.note a{
+    color:#0a0b0a;
+    text-decoration:none;
+}
+
+.note a:hover{
+    text-decoration:underline;
+}
+
+/* Fade Animation */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Slide Animation */
+@keyframes slideUp{
+    from{
+        transform:translateY(60px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="/">Home</a>
+<a href="/login">Login</a>
+</nav>
+
+<h2>✈️ Create Your Account</h2>
+
+<div class="register-container">
+<form method="post">
+
+<label>Name:</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+
+<label>Email:</label>
+<input type="email" name="email" placeholder="Enter your email" required>
+
+<label>Password:</label>
+<input type="password" name="password" placeholder="Enter your password" required>
+
+<button type="submit">Register</button>
+
+<p class="note">
+Already have an account?
+<a href="/login">Login here</a>
+</p>
+
+</form>
+</div>
+
+</body>
+</html>

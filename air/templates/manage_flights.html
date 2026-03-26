@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin - Manage Flights</title>
+
+<style>
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #141E30, #243B55);
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00c6ff;
+    color: black;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* ===== FORM CARD ===== */
+.add-flight-form {
+    background: white;
+    padding: 30px;
+    margin: 30px auto;
+    width: 420px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 0.6s ease;
+}
+
+.add-flight-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.add-flight-form input:focus {
+    border-color: #00c6ff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,198,255,0.5);
+}
+
+.add-flight-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-flight-form button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+    width: 92%;
+    margin: 30px auto;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: fadeIn 0.8s ease;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #243B55;
+    color: white;
+    padding: 14px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+tr:hover {
+    background: #f4f9ff;
+    transition: 0.3s;
+}
+
+/* ===== DELETE BUTTON ===== */
+.delete-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .add-flight-form {
+        width: 90%;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+img {
+    width: 300px;
+    height: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/flights">Manage Flights</a>
+    <a href="/admin/users">Manage Users</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<h2>✈️ Add New Flight</h2>
+
+<form method="post" class="add-flight-form">
+    <input name="name" type="text" placeholder="Flight Name (e.g., Indigo 6E101)" required>
+    <input name="source" type="text" placeholder="Source (e.g., Bangalore)" required>
+    <input name="destination" type="text" placeholder="Destination (e.g., Delhi)" required>
+    <input name="price" type="number" min="0" placeholder="Price (₹)" required>
+    <input name="seats" type="number" min="1" placeholder="Available Seats" required>
+    <input type="text" name="image" placeholder="Image URL" required>
+    <button type="submit">Add Flight</button>
+</form>
+
+<h2>🛫 All Flights</h2>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Flight Name</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Price (₹)</th>
+            <th>Seats</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for f in flights %}
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.source }}</td>
+            <td>{{ f.destination }}</td>
+            <td>₹ {{ f.price }}</td>
+            <td>{{ f.seats }}</td>
+            <td>
+                <form method="post" action="/admin/delete_flight/{{ f._id }}">
+    <button type="submit" class="delete-btn"
+        onclick="return confirm('Delete this flight?')">
+        Delete
+    </button>
+</form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</div>
+
+</body>
+</html>
